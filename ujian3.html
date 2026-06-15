@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langkah Kecil Anak Indonesia | Bantuan Pendidikan</title>
+    <style>
+        /* Desain Variabel Dasar */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --accent: #f59e0b;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-area img {
+            height: 50px; /* Logo yang Anda unggah */
+            width: auto;
+        }
+
+        .btn-donasi-nav {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-donasi-nav:hover {
+            background-color: #d97706;
+        }
+
+        /* Hero Section dengan Latar Belakang Emosional */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover;
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Cerita & Perjuangan */
+        .story-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .story-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .story-text h2 {
+            color: var(--primary-dark);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .story-text p {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Section Donasi */
+        .donation-section {
+            background-color: var(--white);
+            padding: 80px 20px;
+        }
+
+        .donation-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 50px;
+        }
+
+        .donation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .donation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .donation-card {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary);
+        }
+
+        .donation-card.barang {
+            border-top-color: var(--accent);
+        }
+
+        .donation-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Formulir Donasi Uang */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Placeholder Rekening & QRIS */
+        .payment-info {
+            display: none;
+            background-color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            border: 2px dashed #94a3b8;
+        }
+
+        .qris-placeholder {
+            width: 200px;
+            height: 200px;
+            background-color: var(--white);
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            font-weight: bold;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Tombol */
+        .btn-whatsapp {
+            display: block;
+            background-color: #25D366;
+            color: var(--white);
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Footer & Sosial Media */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-area">
+                <img src="Logo Komunitas Langkah Kecil Anak Indonesia (1).png" alt="Logo Langkah Kecil Anak Indonesia">
+                <span>Langkah Kecil Anak Indonesia</span>
+            </a>
+            <a href="#donasi" class="btn-donasi-nav">Mulai Berdonasi</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bantu Anak Indonesia Melanjutkan Pendidikan</h1>
+            <p>Banyak anak-anak di Indonesia memiliki keinginan kuat untuk bersekolah, namun terhalang oleh keterbatasan biaya untuk membeli buku dan peralatan sekolah. Komunitas hadir untuk menjembatani niat baik Anda dengan semangat belajar mereka.</p>
+            <a href="#donasi" class="btn-donasi-nav" style="display: inline-block; padding: 15px 30px; font-size: 1.2rem;">Salurkan Bantuan Sekarang</a>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Anak Indonesia Belajar">
+        </div>
+        <div class="story-text">
+            <h2>Langkah Terhenti Karena Keterbatasan</h2>
+            <p>Di berbagai pelosok negeri, semangat belajar yang tinggi seringkali harus pupus. Bukan karena kurangnya kemampuan, melainkan karena tidak adanya buku tulis, seragam, atau tas sekolah.</p>
+            <p>Komunitas percaya bahwa pendidikan adalah hak setiap anak. Melalui inisiatif ini, komunitas mengumpulkan donasi baik berupa uang maupun barang fisik untuk memastikan tidak ada lagi anak yang putus sekolah hanya karena tidak memiliki peralatan belajar.</p>
+        </div>
+    </section>
+
+    <section class="donation-section" id="donasi">
+        <div class="donation-container">
+            <h2 class="section-title">Pilih Cara Anda Berbagi</h2>
+            <p class="section-subtitle">Pilih jenis donasi yang paling memudahkan Anda. Sekecil apapun bantuan Anda, sangat berarti bagi masa depan mereka.</p>
+
+            <div class="donation-grid">
+                
+                <div class="donation-card barang">
+                    <h3>📦 Donasi Barang</h3>
+                    <p style="color: var(--text-gray); margin-bottom: 20px;">
+                        Anda dapat mendonasikan barang fisik seperti buku tulis, tas, alat tulis, atau seragam layak pakai.
+                    </p>
+                    <div style="background: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 20px;">
+                        <strong>Penting:</strong> Untuk pengiriman barang fisik, harap menghubungi admin komunitas melalui WhatsApp terlebih dahulu untuk konfirmasi dan alamat pengiriman.
+                    </div>
+                    <a href="https://wa.me/qr/K4BBK7N5ZF24B1" target="_blank" class="btn-whatsapp">
+                        Chat WhatsApp (0895629046719)
+                    </a>
+                </div>
+
+                <div class="donation-card">
+                    <h3>💰 Donasi Dana</h3>
+                    <p style="color: var(--text-gray); margin-bottom: 20px;">
+                        Berdonasi dalam bentuk uang. Jumlah donasi bebas dan akan dikonversi menjadi peralatan sekolah yang dibutuhkan.
+                    </p>
+                    
+                    <form onsubmit="event.preventDefault(); alert('Ini adalah simulasi tampilan. Nantinya tombol ini bisa diarahkan ke Link Google Form Anda.');">
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Jumlah Donasi (Bebas)</label>
+                            <input type="number" placeholder="Contoh: 50000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Metode Pembayaran</label>
+                            <select id="metodePembayaran" onchange="tampilkanInfoPembayaran()">
+                                <option value="">-- Pilih Metode Transaksi --</option>
+                                <option value="transfer">Transfer Rekening Bank</option>
+                                <option value="qris">E-Wallet (Scan QRIS)</option>
+                            </select>
+                        </div>
+
+                        <div id="infoTransfer" class="payment-info">
+                            <h4>Transfer ke Rekening Resmi Komunitas</h4>
+                            <p style="font-size: 1.5rem; font-weight: bold; color: var(--primary-dark); margin: 10px 0;">
+                                [SPACE NOMOR REKENING]
+                            </p>
+                            <p style="font-size: 0.9rem;">a/n Langkah Kecil Anak Indonesia<br>Bank: [NAMA BANK]</p>
+                        </div>
+
+                        <div id="infoQRIS" class="payment-info">
+                            <h4>Scan Kode QRIS</h4>
+                            <p style="font-size: 0.85rem;">Buka aplikasi E-Wallet Anda, scan kode di bawah, lalu bayar sesuai jumlah yang tersedia.</p>
+                            <div class="qris-placeholder">
+                                [SPACE GAMBAR QRIS]
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Lanjutkan & Konfirmasi di G-Form</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>Komunitas Langkah Kecil Anak Indonesia</h3>
+        <p style="margin-top: 10px; opacity: 0.8;">Bersama menciptakan masa depan yang lebih baik.</p>
+        
+        <div class="social-links">
+            <p>Kunjungi Media Sosial Komunitas:</p>
+            <a href="https://instagram.com/langkahkecilanakindonesia" target="_blank">@langkahkecilanakindonesia</a>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.6;">&copy; 2026 Langkah Kecil Anak Indonesia. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script>
+        function tampilkanInfoPembayaran() {
+            var metode = document.getElementById("metodePembayaran").value;
+            var boxTransfer = document.getElementById("infoTransfer");
+            var boxQRIS = document.getElementById("infoQRIS");
+
+            // Sembunyikan keduanya dulu
+            boxTransfer.style.display = "none";
+            boxQRIS.style.display = "none";
+
+            // Munculkan sesuai pilihan
+            if (metode === "transfer") {
+                boxTransfer.style.display = "block";
+            } else if (metode === "qris") {
+                boxQRIS.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
